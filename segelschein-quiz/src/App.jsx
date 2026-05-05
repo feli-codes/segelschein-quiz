@@ -3281,8 +3281,8 @@ Kurzerklärung im Quiz: ${cur.exp}`;
                   <h3 style={{ fontSize: 17, fontWeight: 700, lineHeight: 1.4, margin: 0, color: "#fff", flex: 1 }}>
                     Frage {q.id}: {q.q}
                   </h3>
-                  <button onClick={() => toggleFlag(q.id)} title={flagged.has(q.id) ? "Markierung entfernen" : "Frage markieren"} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20, padding: "2px 0 0", flexShrink: 0, filter: flagged.has(q.id) ? "none" : "grayscale(1) opacity(0.4)", transition: "all 0.2s" }}>
-                    {flagged.has(q.id) ? "🚩" : "🏳️"}
+                  <button onClick={() => toggleFlag(q.id)} title={flagged.has(q.id) ? "Markierung entfernen" : "Frage markieren"} style={{ background: flagged.has(q.id) ? "rgba(224,112,112,0.15)" : "rgba(255,255,255,0.06)", border: flagged.has(q.id) ? "1px solid rgba(224,112,112,0.4)" : "1px solid rgba(255,255,255,0.12)", cursor: "pointer", fontSize: 12, padding: "4px 10px", borderRadius: 16, flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, color: flagged.has(q.id) ? "#e07070" : "#8aa5bf", fontWeight: 600, transition: "all 0.2s" }}>
+                    <span style={{ fontSize: 15 }}>{flagged.has(q.id) ? "🚩" : "🏳️"}</span> {flagged.has(q.id) ? "Markiert" : "Markieren"}
                   </button>
                 </div>
 
@@ -3360,8 +3360,8 @@ Kurzerklärung im Quiz: ${cur.exp}`;
           <h2 style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.4, margin: 0, color: "#fff", flex: 1 }}>
             Frage {cur.id}: {cur.q}
           </h2>
-          <button onClick={() => toggleFlag(cur.id)} title={flagged.has(cur.id) ? "Markierung entfernen" : "Frage markieren"} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 22, padding: "2px 0 0", flexShrink: 0, filter: flagged.has(cur.id) ? "none" : "grayscale(1) opacity(0.4)", transition: "all 0.2s" }}>
-            {flagged.has(cur.id) ? "🚩" : "🏳️"}
+          <button onClick={() => toggleFlag(cur.id)} title={flagged.has(cur.id) ? "Markierung entfernen" : "Frage markieren"} style={{ background: flagged.has(cur.id) ? "rgba(224,112,112,0.15)" : "rgba(255,255,255,0.06)", border: flagged.has(cur.id) ? "1px solid rgba(224,112,112,0.4)" : "1px solid rgba(255,255,255,0.12)", cursor: "pointer", fontSize: 13, padding: "5px 12px", borderRadius: 18, flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 6, color: flagged.has(cur.id) ? "#e07070" : "#8aa5bf", fontWeight: 600, transition: "all 0.2s" }}>
+            <span style={{ fontSize: 16 }}>{flagged.has(cur.id) ? "🚩" : "🏳️"}</span> {flagged.has(cur.id) ? "Markiert" : "Markieren"}
           </button>
         </div>
 
