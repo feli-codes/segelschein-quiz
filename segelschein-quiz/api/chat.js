@@ -4,7 +4,7 @@
 
 const MODEL = "claude-haiku-4-5-20251001";
 const MAX_TOKENS = 1000;
-const RATE_LIMIT_PER_HOUR = 30;
+const RATE_LIMIT_PER_HOUR = 100;
 
 // In-memory rate limit store. Note: Vercel serverless functions are stateless
 // across cold starts, so this is best-effort. For a demo with light traffic
