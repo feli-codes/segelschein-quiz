@@ -3406,11 +3406,14 @@ Kurzerklärung im Quiz: ${cur.exp}`;
         )}
 
         {showResult && (
-          <div style={{ marginTop: 16, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 14, overflow: "hidden" }}>
-            <button onClick={() => setChatOpen(o => !o)} style={{ width: "100%", padding: "14px 18px", background: "transparent", border: "none", color: "#c8dff0", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ fontSize: 18 }}>💬</span>
-              <span style={{ flex: 1 }}>Claude fragen – ausführlicher erklären?</span>
-              <span style={{ fontSize: 12, color: "#5a8ab5", transform: chatOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>▼</span>
+          <div style={{ marginTop: 20, background: chatOpen ? "rgba(41,128,185,0.08)" : "rgba(41,128,185,0.12)", border: chatOpen ? "1px solid rgba(41,128,185,0.3)" : "1.5px solid rgba(41,128,185,0.4)", borderRadius: 16, overflow: "hidden", transition: "all 0.2s" }}>
+            <button onClick={() => setChatOpen(o => !o)} style={{ width: "100%", padding: "16px 18px", background: chatOpen ? "transparent" : "linear-gradient(135deg, rgba(41,128,185,0.15), rgba(52,152,219,0.1))", border: "none", color: "#c8dff0", fontSize: 15, fontWeight: 700, cursor: "pointer", textAlign: "left", display: "flex", alignItems: "center", gap: 12 }}>
+              <span style={{ fontSize: 22, flexShrink: 0 }}>💬</span>
+              <span style={{ flex: 1 }}>
+                <span style={{ display: "block" }}>Nicht verstanden? Frag die KI!</span>
+                {!chatOpen && <span style={{ display: "block", fontSize: 12, fontWeight: 400, color: "#7eaacf", marginTop: 3 }}>Hier antippen – Claude erklärt dir die Antwort ausführlich</span>}
+              </span>
+              <span style={{ fontSize: 14, color: "#60b0f0", transform: chatOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s", flexShrink: 0 }}>▼</span>
             </button>
 
             {chatOpen && (
